@@ -17,6 +17,8 @@ The set of GitHub repository URLs is known as the 'library'.
 
 You will need to create a GitHub account.  If you're working individually, or if you're the digital leader of your team, you will need to use the GitHub website to create one or more repositories and to obtain an ID to use in authentication by the plug-in.  This only needs to be done once.  Access to the repositories is controlled within the GitHub website by the owner of each repository.
 
+> Important note for more technical readers familiar with git: DefinitionLibrary does *not* create a local clone of any repository.  The word 'publishing' refers to the plug-in using the GitHub API to upload file/cluster content to GitHub's servers.  A 'local copy' is a copy of the file saved on a hard disk or network drive, where the link to the library is saved in Document Properties → Revisions rather than any git mechanism such as a cloned repository.  Essentially, the plug-in uses GitHub (through its API) as a remote storage mechanism rather than the usual pattern involving local cloned repositories pushing to/pulling from remote repositories.
+
 When publishing a file or cluster to the library, a copy of the file/cluster and a meta-data text file are uploaded and added to one of the GitHub repositories.  Each time a new version of that file or cluster is published, a new copy of that file/cluster is added to the repository and the relevant meta-data file is updated.  DefinitionLibrary stores multiple versions of each published file/cluster.  Each change to a file/cluster creates a new version and after a version is created, it cannot be modified.
 
 The content of your GitHub repositories are visible outside Grasshopper - they each have a URL that you can browse to using a browser.
@@ -36,6 +38,6 @@ These are the values, assumptions and principles that are driving the design and
 1. As many actions as possible, other than the minimum required to be done on the GitHub website, should be available from within the Grasshopper window itself
 2. The GitHub set-up and authentication should be as easy as possible
 3. The Grasshopper files and clusters to be as portable as possible:
-    - they shouldn't all need to be saved in one particular location (locally or on the network) for the plug-in to use them in relation to the library
+    - they shouldn't all need to be saved in one particular location (locally or on the network) for the plug-in to use them in relation to the library; i.e. avoid local clones of repositories
     - they should be able to be exchanged with people who *don't* have DefinitionLibrary installed
 4. Good faith is assumed among teammates - within the bounds of security/access enforcement by GitHub, the plug-in only aims to prevent accidents (done in good faith) from causing issues, not be so secure as to also prevent bad-faith actions within teams
