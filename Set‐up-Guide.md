@@ -1,4 +1,3 @@
-# Set-up Guide
 ## Overview
 DefinitionLibrary is a plug-in for Grasshopper, part of Rhino.  These steps assume you, and anyone you're working with, already has Rhino version 7 or later installed.  
 
@@ -14,9 +13,9 @@ There are two types of users of this plug-in:
 At the time of writing this documentation, DefinitionLibrary is currently in alpha and not yet published on the Rhino package server or Food4Rhino.  You can find downloadable binary installer files in the Releases section of this repository's site.  There are three available: Yak, MSI and ZIP.
 
 ### Installing using the Yak file
-This will be easier once the Yak file for this plug-in is uploaded to the main Rhino package server, but until that point in time, you will need to inform Rhino of another location to find Yak files.  This could be the directory currently storing the Yak file, or it could be any other one on your machine.
+This will be easier once the Yak file for this plug-in is uploaded to the main Rhino package server, but until that point in time, you will need to inform Rhino of another location to find Yak files.  This could be the directory you downloaded the Yak file into, or it could be any other one on your machine.  If it's the latter, the Yak file will need to be moved into that directory.
 
-After ensuring the Yak file is in the chosen directory, in Rhino, go to File -> Options and enter the search term "source".  You will find a string on the right-hand column that you can edit.  Double click on that value to edit it, and in the pop-up, append a semi-colon (;) followed by your chosen directory path onto the end of that string, and press OK.
+In Rhino, go to File -> Options and enter the search term "source".  You will find a string on the right-hand column that you can edit.  Double click on that value to edit it, and in the pop-up, append a semi-colon (;) followed by your chosen directory path onto the end of that string, and press OK.
 
 After closing the pop-up windows, type `PackageManager` as a Rhino command and you'll see a pop-up which displays a list (in alphabetical order) of plug-ins which will be added-to as it obtains information from the Rhino package server.  In order to find the DefinitionLibrary plug-in, ensure the "include pre-releases" checkbox is ticked.  You might need to wait several seconds for it to appear in the list.  Once it appears, select it and more information should appear on the right-hand panel of the pop-up.  Click "install" to install the plug-in then restart Rhino and load Grasshopper after the restart.
 
@@ -44,14 +43,40 @@ Getting up and running with DefinitionLibrary requires these high-level steps:
   - Create a repository
   - Add collaborators to the repository (if you're working in a team)
 
-### For team members
-If you are part of a team and not the digital leader, you procedure is a bit simpler.  It involves these steps:
-1. Obtain the ClientID and repository URL from your digital leader
-2. In Grasshopper, go to Library -> Settings to launch the settings pop-up window
-3. Enter the ClientID and press the "Authenticate" button
-4. Enter the repository URL into the "New Connection" button and press "Add"
-
-Here's a video that demonstrates these steps:
+Here's a video that demonstrates these steps in detail:
 [Setup](https://github.com/nicolaasburgers/definition-library-releases/assets/3597587/603030b0-8b96-407d-8bbe-cc42b7fad487)
 
-# Grasshopper set-up
+#### Detailed GitHub set-up procedure
+
+### For team members
+If you are part of a team and not the digital leader, the procedure to set yourself up in GitHub is a bit simpler.  It involves these steps:
+- Create a GitHub account (if you don't have one already)
+- Inform your digital leader of your GitHub user name so they can add you as a collaborator on the repository (or repositories).
+
+## Grasshopper set-up
+The procedure in Grasshopper is basically the same for all users, except for team members you would obtain the ClientID and repository URL(s) from the digital leader of the team rather than obtaining it yourself in GitHub:
+1. Obtain the ClientID and repository URL(s)
+2. In Grasshopper, go to Library -> Settings to launch the settings pop-up window
+3. Enter the ClientID and press the "Authenticate" button
+4. In the pop-up window that appears, copy the 8 letter/digit code to the clipboard
+5. The plug-in will launch a browser tab, switch to that to:
+  - log into GitHub (if you aren't already logged in)
+  - enter the 8 letter/digit code when prompted by GitHub
+  - authorise the OAuth App (which is the identity which owns the ClientID) to access the repositories on your behalf
+  - wait for the GitHub page which confirms that the process is complete 
+4. Switch back to Grasshopper and in the Settings pop-up enter each repository URL into the "New Connection" button and press "Add"
+
+The plug-in is able to be used immediately after entering those settings and going through the authentication process.  You don't need to restart Rhino or Grasshopper.
+
+Note: the repository URLs should start with `https://` and there is no need to add a `git` prefix or suffix to any repository URL.
+
+### For individuals and digital leaders of a team
+You can make it even more convenient for your team members to get set up and ready to collaborate with a shared library by pressing the "Copy shareable code to clipboard" button.  This will copy a single encrypted string to the clipboard containing:
+- Client ID
+- Repository URLs
+- Tracking ID (if you have set up an Azure Application Insights tracking resource)
+
+You can send this to your team members in a chat message or email to save them entering those fields by hand.  They will still need to authenticate as per the procedure above after that point to start collaborating.
+
+### For team members
+If the digital leader in the team has sent you a shareable code, then you can go to the Settings pop-up window, enter that code into the relevant box and press "Incorporate shareable code".  This will populate the fields and enable you to click on "Authenticate" and subsequently start using the plug-in.
