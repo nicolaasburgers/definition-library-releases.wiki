@@ -47,6 +47,36 @@ Here's a video that demonstrates these steps in detail:
 [Setup](https://github.com/nicolaasburgers/definition-library-releases/assets/3597587/603030b0-8b96-407d-8bbe-cc42b7fad487)
 
 #### Detailed GitHub set-up procedure
+Notes: 
+- these steps are the same as displayed in the video, except it doesn't include GitHub account creation and it orders the creation of the OAuth App first
+- you only need one Client ID for a whole set of repositories
+- if you've set up an organisation in GitHub, then after logging in, switch to the organisation site within GitHub before commencing the procedure below
+- team members can be added in an ad-hoc manner; e.g.: if a team member creates an account after you have performed the procedure below, then they can be added after the fact by navigating to the repository, clicking on "Settings" and then "Collaborators"
+
+After creating an account and logging into GitHub:
+##### Obtain a Client ID:
+1. Click on your user icon in the top right of the site and scroll down until you see "Settings"
+2. Click on "Settings" and wait until the Settings page is loaded (showing tabs like "Public Profile")
+3. Scroll down to the very bottom of the list of tabs on the left until you see "Developer Settings"
+4. Click on "Developer Settings" and wait until the Developer Settings page is loaded (containing "GitHub Apps", "OAuth Apps" and "Personal access tokens" tabs)
+5. Click on "OAuth Apps" and wait until the tab is loaded, with a "Register a new application" button
+6. Press "Register a new application" until you see the "Register a new application" form appear
+7. Enter values for the required fields on this page:
+  - Application Name: this is the name that will be shown to users when they authenticate.  It should reference the name you're using in the team to describe the library
+  - Homepage URL: this is a required field for the form but not used as part of people's authentication, and it won't be displayed to users; it might appear as part of the information any IT administrator of your company (if there is one) sees
+  - Application Description: this is optional
+  - Authorization Callback URL: this also a required field for the form but not actually used in the way that DefinitionLibrary authenticates with GitHub (called the "Device Flow"), so any valid URL can be entered in here to enable the button at the bottom of the page to be pressed
+  - Enable Device Flow: it is crucial that this box is ticked, as it is the only way currently that the plug-in knows how to authenticate with GitHub
+8. After these fields are entered, press "Register new application" and wait for a new page (corresponding to the OAuth App) to load
+9. Make a note of the Client ID by copying it and pasting it to a note somewhere or directly into the DefinitionLibrary Settings pop-up window; the rest of the information in this page is not functionally important for setting up GitHub to work with the plug-in
+10. Click on the GitHub icon in the top left to return to your homepage
+11. Create a private repository:
+  - Either on your dashboard (if you see a "create repository" mini-form there) or through clicking the "Create repository" button on the left, enter a new repository name
+  - Ensure the "private" option is ticked
+  - After pressing the "Create repository" button under the public/private set of checkboxes, wait until the page for the repository to load
+12. Make a note of the URL of that repository by selecting the address in the browser tab at the top and copying it and pasting it to a note somewhere or directing into the DefinitionLibrary Settings pop-up window
+13. If you are working in a team: press the "Invite Collaborators" button and wait for the relevant page to load
+14. Press the "Add people" button and search for your team mates' GitHub accounts by their name, username or email address; add them one by one until all team mates are listed as collaborators 
 
 ### For team members
 If you are part of a team and not the digital leader, the procedure to set yourself up in GitHub is a bit simpler.  It involves these steps:
