@@ -5,20 +5,26 @@ Versions of definitions start at one and increase in whole numbers as each new v
 
 When you first publish a definition to a particular repository, the version history remains on that repository and cannot be moved to another repository.  However, under certain conditions, you can *fork* a definition.  Forking involves creating an entirely new (version 1) definition with a different name, based on an existing definition.
 
+Unlike for the Compare pop-up window, the plug-in will only display the Publish window if the file, and any nested exported & referenced clusters, be fully saved and updated before any can be published.  This is to avoid some possible complexity, particularly relating to exported & referenced clusters.
+
+Any time a cluster is published, the relevant local `.gh` and `.ghcluster` files are saved.
+
 ## Navigating the user interface for publishing
 DefinitionLibrary has a Publish pop-up window from which you can do all of your publishing, including both adding new definitions and new versions of existing definitions in the library.  The pop-up is displayed when you click on "Publish ..." or "Publish selected cluster" in the Library menu.
 
 If you have anything other than a single cluster highlighted on your canvas at the time you expand the Library menu by clicking on "Library" in the top menu, the relevant menu item will be displayed as "Publish ..."; if you do have a single cluster highlighted then this item in the menu will be displayed as "Publish selected cluster".
 
-Depending on this, when the Publish pop-up window is displayed, it will either contain information about the current file and *all* the clusters currently on the canvas, or just the selected cluster.  
+Depending on this, when the Publish pop-up window is displayed, it will either contain information about the current file and *all* the clusters currently on the canvas, or just the selected cluster.
 
-During the loading of the pop-up window, DefinitionLibrary compares the entire contents of each with its published counterpart (including the particular version) so it is able to ascertain whether the contents have changed since that file or cluster was last retrieved or updated from the library
+During the loading of the pop-up window, DefinitionLibrary scans the current definition (on the canvas) as well as all the clusters inside, and any nested inside those, and so on down throughout the entire hierarchy, irrespective of whether the clusters are internal or exported & referenced.  It makes use of Grasshopper's groups (i.e. "this cluster is used __ times") and compares the entire contents of one copy of each group with its published counterpart.  Through this process, it is able to ascertain whether the contents, per group of cluster copies, have changed since they were last retrieved or updated from the library.
 
 There are two options at the top of the window; selecting or de-selecting these will affect the contents of the main list underneath them:
 - Publishable - the file and cluster(s) in this list are all those that have yet to be published to the library and those whose contents have been modified since they were retrieved from the library
 - Identical to published version - the file and cluster(s) in this list exactly match a version of a published definition
 
-Inside the box of information relating to the file or a cluster, the published name and version will be displayed.  If the contents of the file or cluster are different to its published counterpart, an asterisk will be displayed next to the version.
+If you have cluster A, which contains cluster B, and you haven't specifically altered cluster A but have altered cluster B, then A will also be displayed as a "publishable" cluster, since modifications cause all other clusters, and the top Grasshopper file, further up the hierarchy to be modified. 
+
+Inside the box of information relating to the file or a cluster, the published name and version will be displayed.  If the contents of the file or cluster are different to its published counterpart, an asterisk will be displayed next to the version.  All copies of a cluster with the same published name and version will be grouped into one entry in this list.  If the cluster is nested inside other clusters, the full paths through the clusters will be displayed when you tick the "More Details" button.
 
 This box will also contain a text field into which you can add a note.  This note will be displayed next to the version number in all version history lists throughout the plug-in's user interface.  Enter text which will help yourself or your teammates decide which version to use for a future particular situation and/or indicate relevant improvements or salient aspects of that particular version.
 
@@ -33,7 +39,27 @@ At the point of creating any new repository in GitHub, it is completely blank an
 You don't need to manually prepare the repository in any way by adding initial files or branches - DefinitionLibrary will do all of that when you publish the first version of your first definition.
 
 Once you publish, the user interface will display library information:
-- if you've published the file, the menu at the top will display "Library: <published name> v<published version>"
+- if you've published the file, the menu at the top will display "Library: [published name] v[published version]"
 - for all clusters you've published, the name and version will appear above the cluster component on the canvas
 
-In the case of clusters, the display of the name and version are not added to the definition, so you can share the Grasshopper file with others who don't have DefinitionLibrary installed.
+The displays of the names and versions above clusters are not added to the definition, so you can share the Grasshopper file with others who don't have DefinitionLibrary installed.
+
+## Ownership of definitions
+Whoever publishes the first version of any definition becomes the owner, also known as the maintainer.  Only the owner/maintainer can create new versions of a published definition; if anyone else makes a change to a local copy of a published cluster, when they try to publish, DefinitionLibrary will present that as a Fork.
+
+Ownership of any particular published definition can be transferred to another person by:
+1.  Loading the Import window
+2.  Searching for a particular definition then highlighting it in the left panel of the results lists
+3.  Pressing "Change Maintainer"
+4.  Selecting the person from the list and pressing "Change"
+
+Note that for public repositories, you could import/download files but you're not able to change maintainer unless you're also a GitHub collaborator for that repository.
+
+## Publishing new versions of definitions
+There are slight differences in the how the buttons operate for internal and exported & referenced clusters.
+
+### Internal clusters
+Internal clusters can be published at any level.  For example, if cluster A contains B, which intern contains cluster C, then you can choose to publish at any level: either A, B or C.
+
+### Exported & Referenced clusters
+Any time a cluster contains at least one exported & referenced cluster, the "Publish" button for all of its "parents" will be disabled until that exported & referenced cluster is published.  This is to ensure the local `.ghcluster` files remain in an up-to-date, healthy state.
