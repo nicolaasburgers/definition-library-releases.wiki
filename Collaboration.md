@@ -1,0 +1,50 @@
+## Overview
+
+There are three levels of collaboration envisioned:
+- with colleagues, within teams
+- with specific external parties
+- with the general public
+
+This page will explain the steps needed to set up collaboration at each of these levels.  
+
+Before reading any more on this page, please read the content on the page about [concepts and terminology](https://github.com/nicolaasburgers/definition-library-releases/wiki/Concepts-and-terminology) about these in particular:
+- GitHub OAuth Apo
+- GitHub user and GitHub organisation
+- Private, internal and public repository
+
+Each of the above collaboration types entails slight variations or additions to the GitHub setup procedure and a particular arrangement of repositories across GitHub accounts.
+
+All three can exist simultaneously within the one library; i.e. the list of repository URLs in the connections list in the Settings pop-up window can feature repositories that serve each of these collaboration types.  Each single repository can serve just one of these collaboration types.
+
+For all of the explanations below, it is assumed that each person has created a GitHub account representing them on the platform.  
+
+## Within teams
+Collaboration within a team can be achieved simply with a set of GitHub user accounts, or GitHub user accounts in conjunction with a GitHub Organisation.  Companies can create GitHub Organisations to represent them; this is not strictly necessary but doing this will enable more efficient management of access by users.
+
+### Using a set of user accounts
+The digital leader of the team creates an OAuth App and private repositories and assigns their teammates, one by one, as collaborators to those repositories.  The digital leader then shares the Client ID and repository URLs to their teammates, who enter them into their settings and run through the (once-off) authentication process using their installed DefinitionLibrary plug-in.  Once all of this is complete, the team is ready to collaborate.
+
+### Using a GitHub Organisation
+The digital leader of the team creates a GitHub organisation to represent the company.  They add each person's GitHub user account as members of that organisation, and optionally, group them into teams within that organisation on the GitHub platform.  They also create private or internal repositories within that organisation.
+
+For all private repositories: they will need to specifically add the individuals one by one or teams as collaborators.
+
+The digital leader creates an OAuth App inside the organisation and shares the Client ID of this with their teammates, as well as the URLs of the repositories, and the teammates enter them into their respective settings and run through the (once-off) authentication process using their installed DefinitionLibrary plug-in.  Once all of this is complete, the team is ready to collaborate.
+
+## With specific external parties
+Once the team has set up their DefinitionLibrary plug-ins and GitHub accounts as outlined above, they can set up collaboration with external parties.  The following procedure ensures the external party only sees the definitions that the team would like to share with the particular external party while keeping their library of definitions secure within the team.
+
+The digital leader of the team creates a private repository that will be specifically used to collaborate with a particular external party.
+
+Note: it is crucial that any such repository is *not* owned by a GitHub Organisation; it should be a private repository owned by a GitHub user.  This user can be that of the digital leader, or a new GitHub user account can be created to act as the owner for this repository.
+
+The digital leader adds the external party's GitHub accounts as collaborators for this repository.  They also add the team members who need to be able to publish or access definitions intended to be shared with the external party to this repository as collaborators.
+
+The URL of this repository is given to the external party and those team members given access.  The external party needs to set up their library in the same way, including communication with GitHub through their own OAuth App.
+
+At this point, those team members who have been added to this repository can publish definitions to this repository and any published definitions and new versions are instantly viewable in the external parties' Load/Import pop-up windows.
+
+## With the general public
+The digital leader creates a public repository, either owned by a user account or a GitHub Organisation.  They add all teammates who need to be able to publish new definitions and new versions.  Being a public repository, all teammates can at least access and download definitions from that repository, even if they aren't assigned as collaborators.
+
+As each new definition or new version of a defintion is published to this public repository, it becomes instantly viewable in the Load/Import pop-up window of whoever in the world has the URL of that public repository added to their connections list in their settings.
