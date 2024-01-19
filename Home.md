@@ -35,15 +35,18 @@ For each file and cluster, details about its equivalent in the library such as i
 
 # Principles guiding its design
 These are the values, assumptions and principles that are driving the design and structure of the DefinitionLibrary plug-in:
-1.  As many actions as possible, other than the minimum required to be done on the GitHub website, should be available from within the Grasshopper window itself
-2.  The GitHub set-up and authentication should be as easy as possible
-3.  The Grasshopper files and clusters to be as portable as possible:
+1.  Avoid locking users into proprietary storage platforms:
+    - GitHub is part of the Internet 'furniture', robust and well supported, which makes it very much more preferable than this plug-in requiring the users to lock themselves into a storage solution that the DefinitionLibrary controls
+    - Using a non-proprietary platform for storage avoids a lot of extra work that would be necessary for the DefinitionLibrary
+2.  As many actions as possible, other than the minimum required to be done on the GitHub website, should be available from within the Grasshopper window itself
+3.  The GitHub set-up and authentication should be as easy as possible
+4.  The Grasshopper files and clusters to be as portable as possible:
     - they shouldn't all need to be saved in one particular location (locally or on the network) for the plug-in to use them in relation to the library; i.e. avoid local clones of repositories
     - they should be able to be exchanged with people who *don't* have DefinitionLibrary installed
-4.  The plug-in shouldn't try to cover all bases when it comes to communication between (human) teammates 
+5.  The plug-in shouldn't try to cover all bases when it comes to communication between (human) teammates 
     - it should display information and guidance in the user interface where it's not onerous to implement and where it would increase efficiency, but not aim to enable a team to completely rely on this information & guidance in place of human interaction and coordination - human interaction within a team is vital!
-5.  Good faith is assumed among teammates
+6.  Good faith is assumed among teammates
     - in terms of restricting access to your definitions at all, it should use GitHub's inherent security mechanisms to control access; however, within a team, just do enough to prevent accidental actions that compromise data integrity rather than promise it can withstand actions in bad faith
-6.  Avoid being too "techy" in the way functionality is presented 
+7.  Avoid being too "techy" in the way functionality is presented 
     - the assumed audience for this plug-in are those who are skilled in creating Grasshopper definitions rather than professional software developers or administrators, so the language and packaging of functionality should be composed to suit that level of technical skill (and no higher) wherever possible
-7.  Making functionality easier to use, for more people, is more important than optimal use of technology - this plug-in doesn't aim to use git and GitHub in the standard software-engineering way (like making local copies of repositories) and it doesn't optimise for minimal storage space; any available effort is prioritised towards creating value for a wider set of users 
+8.  Making functionality easier to use, for more people, is more important than optimal use of technology - this plug-in doesn't aim to use git and GitHub in the standard software-engineering way (like making local copies of repositories) and it doesn't optimise for minimal storage space; any available effort is prioritised towards creating value for a wider set of users 
