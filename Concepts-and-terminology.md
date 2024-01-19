@@ -8,8 +8,22 @@ The act of comparing the content of a particular definition at a particular vers
 #### Definition
 This is the general term for the content of Grasshopper files (`.gh`) and clusters (either present just in the file or exported and referenced as `.ghcluster` files).
 
+#### GitHub OAuth App
+An OAuth App is an entity you can create on the GitHub platform which represents the application (in this case, the DefinitionLibrary plug-in in Grasshopper) that is accessing the GitHub platform.  Each OAuth App has a unique Client ID.  Importantly, it does not represent you as a user, or an organisation: it is essentially a "doorway" into the platform that the plug-in uses to authenticate.  OAuth Apps offer the ability for an entire class of "clients" (i.e. a set of DefinitionLibrary instances) to communicate with GitHub to be revoked in one action.
+Each GitHub user and organisation can create multiple OAuth Apps, although only one is needed for DefinitionLibrary to communicate with GitHub.  Any user can use the Client ID of any other user's OAuth App (if they've shared it with them) to successfully communicate with GitHub using DefinitionLibrary.  However, in the case of GitHub organisations, they have the unique ability to restrict their repositories from being accessed through OAuth Apps not owned by that organisation.
+
+#### GitHub Organisation
+An entity created to exist on the GitHub platform alongside individual user accounts.  GitHub organisations can own its own repositories and offers planning and tracking features.  GitHub organsiations have the ability to create teams of users and there are more ways to control access to repositories. 
+One key aspect of GitHub organisations is that they can restrict which OAuth Apps can access its repositories, which is not the case with repositories owned by user accounts.
+
+#### GitHub user
+When you create a GitHub account as an individual, you create a user account.  Any repository you created will be owned by you as a private or public repository.  GitHub organisations can be created while logged in as a user.
+
 #### Internal clusters
 If a cluster is only stored in its host definition and *not* exported and referenced, then it's called an internal cluster.
+
+#### Internal repository
+This type of repository can only be created within GitHub organisations, if enabled in the organisation's settings.  Internal repositories are visiable to all members of an organisation; in contrast, private respositories are only visible to those specifically assigned as having access.
 
 #### Library
 The collection of GitHub repositories configured to store your files, meta data and version history of those files.  The URLs of these repositories are saved in the settings.
