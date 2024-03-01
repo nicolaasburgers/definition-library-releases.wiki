@@ -7,8 +7,11 @@ This is a list of the data transmitted back in the current version, for all defi
 - Repository URL
 - hash of the definition name
 
-This is a list of the events when this information is transmitted:
-- When a definition is opened, including from locally-saved files
-- When a definition is closed, including locally-saved files
+Note: sending hashes of definition names converts them to unique IDs where the original name is lost.  This ensures definitions can be counted uniquely without involving or revealing the original name given to them by the author/maintainer.
 
-Note: encrypting definition names by hashing them ensures definitions can be identified uniquely without revealing the original name given to them by the author/maintainer.
+This is a list of the events when this information is transmitted:
+- When a published file is opened, including nested clusters
+- When a file or cluster is published
+- When a published cluster is updated on the canvas
+- When a published file is closed, including nested clusters
+
