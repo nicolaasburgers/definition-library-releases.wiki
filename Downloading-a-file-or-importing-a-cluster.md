@@ -24,4 +24,9 @@ The "Download and open as separate file" button, when enabled and pressed:
 The "Import as cluster" button, when enabled (which will only be true if the selected definition version is clusterable) and pressed:
 - Downloads the definition at the selected version from its corresponding GitHub repository and adds it to the definition on the canvas at the position the mouse cursor was at the last left-mouse-button click
 
+DefinitionLibrary will also set values to the following fields in the cluster properties (right click on a cluster and select 'properties') if it finds the necessary information in the repository:
+- Name: the published name will be set as the value for the Name field
+- NickName: if a cluster had a nickname when it was published at any version previous to the one selected for import, the most recent value up to that version will be set for the NickName field
+- Description: if a cluster had a description when it was published at any version at all - even if it was first entered at a later version that the one selected for import - the most recent value will be set for the Description field
+
 If you want the cluster to be saved as a file, you can manually right-click the cluster and select "export & reference".  DefinitionLibrary doesn't offer an immediate export & reference, but it will respect this arrangement in subsequent actions.
