@@ -39,6 +39,8 @@ In addition to the using the Publish pop-up window provided by DefinitionLibrary
 - NickName
 - Description
 
+> Important note for these properties: DefinitionLibrary doesn't recognise changes to these fields as a publishable modification of the cluster in their own right.  However, if there are any changes to the contents of the cluster, then any changes to the NickName and Description fields will be saved at their respective locations in the repository.
+
 ## Publishing your first definition
 At the point of creating any new repository in GitHub, it is completely blank and GitHub suggests that you add your first file.  However, this is not recommended when you use DefinitionLibrary; the plug-in assumes that all changes to the repositories in the connections list in the Settings pop-up window are made by itself, so it's recommended you leave the plug-in to make changes as/when it deems necessary.  
 
