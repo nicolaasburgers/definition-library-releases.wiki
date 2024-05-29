@@ -2,11 +2,11 @@
 
 This documentation uses some terms and references concepts which might be new to the reader or not intuitive - hopefully the list below will help with understanding of the Wiki content in general.
 
-#### Compare
-The act of comparing the content of a particular definition at a particular version with the contents of that definition and version that is saved in the library.
-
 #### Definition
 This is the general term for the content of Grasshopper files (`.gh`) and clusters (either present just in the file or exported and referenced as `.ghcluster` files).
+
+#### Disconnect
+This denotes the 'forgetting' of any connection that a file or cluster has to the library; this involves the deletion of the information contained within that file or cluster which tells the plug-in where to find its published counterpart in the library (namely, the URL of the repository, its published name and version).
 
 #### GitHub OAuth App
 An OAuth App is an entity you can create on the GitHub platform which represents the application (in this case, the DefinitionLibrary plug-in in Grasshopper) that is accessing the GitHub platform.  Each OAuth App has a unique Client ID.  Importantly, it does not represent you as a user, or an organisation: it is essentially a "doorway" into the platform that the plug-in uses to authenticate.  OAuth Apps offer the ability for an entire class of "clients" (i.e. a set of DefinitionLibrary instances) to communicate with GitHub to be revoked in one action.
@@ -42,3 +42,6 @@ The act of sending the definition contents to GitHub for it to store as a new de
 
 #### Repository
 A storage resource in the cloud set up within a GitHub account, used to store files and the version history of these files.  The version history also includes labels, also known as called tags (GitHub tags, not to be confused with tags used in the search function of DefinitionLibrary) and branches.
+
+#### Update
+The act of comparing the content of a cluster that is saved in the library and either reverting back to the contents saved against that current version or updating to a new version or rolling back to a previous version.
