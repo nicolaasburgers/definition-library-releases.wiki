@@ -1,5 +1,5 @@
 ## Overview
-The Compare pop-up window enables you to:
+The Update pop-up window enables you to:
 - see which clusters have newer versions available in the library
 - see which clusters have been modified since they were downloaded or imported from the library
 - update any particular cluster to a newer version
