@@ -34,6 +34,11 @@ There is also an icon displayed signifying the kind of publish that would occur 
 - Update: this will become a new version of an existing definition
 - Fork: this will create a new definition (starting at version 1) based on a version of an existing definition; it will record in its meta data the definition and version it was based on
 
+### Grasshopper UI
+In addition to the using the Publish pop-up window provided by DefinitionLibrary, there are some information you can enter into the native Grasshopper pop-up window that appears when you right click on a cluster and select 'properties' which will also be saved in the repositories:
+- NickName
+- Description
+
 ## Publishing your first definition
 At the point of creating any new repository in GitHub, it is completely blank and GitHub suggests that you add your first file.  However, this is not recommended when you use DefinitionLibrary; the plug-in assumes that all changes to the repositories in the connections list in the Settings pop-up window are made by itself, so it's recommended you leave the plug-in to make changes as/when it deems necessary.  
 
@@ -44,11 +49,6 @@ Once you publish, the user interface will display library information:
 - for all clusters you've published, the name and version will appear above the cluster component on the canvas
 
 The displays of the names and versions above clusters are not added to the definition, so you can share the Grasshopper file with others who don't have DefinitionLibrary installed.
-
-### Grasshopper UI
-In addition to the using the Publish pop-up window provided by DefinitionLibrary, there are some information you can enter into the native Grasshopper pop-up window that appears when you right click on a cluster and select 'properties' which will also be saved in the repositories:
-- NickName
-- Description
 
 ## Ownership of definitions
 Whoever publishes the first version of any definition becomes the owner, also known as the maintainer.  Only the owner/maintainer can create new versions of a published definition; if anyone else makes a change to a local copy of a published cluster, when they try to publish, DefinitionLibrary will present that as a Fork.
