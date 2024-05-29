@@ -13,17 +13,18 @@ Without DefinitionLibrary, re-using clusters can be achieved by either copying-a
 DefinitionLibrary uses one or more GitHub repositories to store:
 - files and clusters in binary format
 - meta-data for each file/cluster in text file format
+- descriptions of clusters in markdown format
 The set of GitHub repository URLs is known as the 'library'.
 
 You will need to create a GitHub account.  If you're working individually, or if you're the digital leader of your team, you will need to use the GitHub website to create one or more repositories and to obtain an ID to use in authentication by the plug-in.  This only needs to be done once.  Access to the repositories is controlled within the GitHub website by the owner of each repository.
 
 > Important note for more technical readers familiar with git: DefinitionLibrary does *not* create a local clone of any repository.  The word 'publishing' refers to the plug-in using the GitHub API to upload file/cluster content to GitHub's servers.  A 'local copy' is a copy of the file saved on a hard disk or network drive, where the link to the library is saved in Document Properties → Revisions rather than any git mechanism such as a cloned repository.  Essentially, the plug-in uses GitHub (through its API) as a remote storage mechanism rather than the usual pattern involving local cloned repositories pushing to/pulling from remote repositories.
 
-When publishing a file or cluster to the library, a copy of the file/cluster and a meta-data text file are uploaded and added to one of the GitHub repositories.  Each time a new version of that file or cluster is published, a new copy of that file/cluster is added to the repository and the relevant meta-data file is updated.  DefinitionLibrary stores multiple versions of each published file/cluster.  Each change to a file/cluster creates a new version and after a version is created, it cannot be modified.
+When publishing a file or cluster to the library, a copy of the file/cluster, a meta-data text file and optionally a description markdown file are uploaded and added to one of the GitHub repositories.  Each time a new version of that file or cluster is published, a new copy of that file/cluster is added to the repository and the relevant meta-data and description files are updated.  DefinitionLibrary stores multiple versions of each published file/cluster.  Each change to a file/cluster creates a new version and after a version is created, it cannot be modified.
 
 The content of your GitHub repositories are visible outside Grasshopper - they each have a URL that you can browse to using a browser.
 
-You would keep a local copy of all Grasshopper files/clusters that you intend to run or update as part of your work.  If you don't think you'll need to use a particular file or cluster for a while, after you have published it to the library, you can optionally delete it locally because it can always be retrieved from the library at a later date.  If you wish to update the version of a cluster, the plug-in will retrieve that particular cluster from the library and overwrite that instance in the file.
+You would still work with locally-saved files but use the library when you want to publish new versions of files/clusters or when you want to update/rollback the versions of clusters directly in the currently-open file.  If you don't think you'll need to use a particular file or cluster for a while, after you have published it to the library, you can optionally delete it locally because it can always be retrieved from the library at a later date.
 
 ## Visual elements in the Grasshopper window and canvas
 The plug-in adds a new Library menu to the top menu bar in the Grasshopper window and offers most of the library actions (retrieval, publishing, and so on) inside pop-up windows that it displays when those new menu options are clicked.  It also displays file and version in the menu bar if the current file has been published to the library and displays the name and version above every cluster which has been published to the library.
