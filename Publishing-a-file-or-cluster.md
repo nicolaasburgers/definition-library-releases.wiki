@@ -5,11 +5,12 @@ Versions of definitions start at one and increase in whole numbers as each new v
 
 When you first publish a definition to a particular repository, the version history remains on that repository and cannot be moved to another repository.  However, under certain conditions, you can *fork* a definition.  Forking involves creating an entirely new (version 1) definition with a different name, based on an existing definition.
 
-Unlike for the Compare pop-up window, the plug-in will only display the Publish window if the file, and any nested exported & referenced clusters, be fully saved and updated before any can be published.  This is to avoid some possible complexity, particularly relating to exported & referenced clusters.
+Unlike for the Update pop-up window, the plug-in will only display the Publish window if the file, and any nested exported & referenced clusters, be fully saved and updated before any can be published.  This is to avoid some possible complexity, particularly relating to exported & referenced clusters.
 
 Any time a cluster is published, the relevant local `.gh` and `.ghcluster` files are saved.
 
 ## Navigating the user interface for publishing
+### DefinitionLibrary UI
 DefinitionLibrary has a Publish pop-up window from which you can do all of your publishing, including both adding new definitions and new versions of existing definitions in the library.  The pop-up is displayed when you click on "Publish ..." or "Publish selected cluster" in the Library menu.
 
 If you have anything other than a single cluster highlighted on your canvas at the time you expand the Library menu by clicking on "Library" in the top menu, the relevant menu item will be displayed as "Publish ..."; if you do have a single cluster highlighted then this item in the menu will be displayed as "Publish selected cluster".
@@ -43,6 +44,11 @@ Once you publish, the user interface will display library information:
 - for all clusters you've published, the name and version will appear above the cluster component on the canvas
 
 The displays of the names and versions above clusters are not added to the definition, so you can share the Grasshopper file with others who don't have DefinitionLibrary installed.
+
+### Grasshopper UI
+In addition to the using the Publish pop-up window provided by DefinitionLibrary, there are some information you can enter into the native Grasshopper pop-up window that appears when you right click on a cluster and select 'properties' which will also be saved in the repositories:
+- NickName
+- Description
 
 ## Ownership of definitions
 Whoever publishes the first version of any definition becomes the owner, also known as the maintainer.  Only the owner/maintainer can create new versions of a published definition; if anyone else makes a change to a local copy of a published cluster, when they try to publish, DefinitionLibrary will present that as a Fork.
