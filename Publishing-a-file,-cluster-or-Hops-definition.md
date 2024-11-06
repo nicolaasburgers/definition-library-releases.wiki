@@ -1,5 +1,5 @@
 ## Overview
-The word 'publish' is used in the DefinitionLibrary context to mean adding or creating a new version of a Grasshopper definition (file or cluster) to the library, which is defined as the set of GitHub repositories.  When you publish a file or cluster, you are adding a new entry into the version history of a definition stored in one of the repositories that have been saved in the connections list in the Settings pop-up window.
+The word 'publish' is used in the DefinitionLibrary context to mean adding or creating a new version of a Grasshopper definition (file, cluster or Hops definition) to the library, which is defined as the set of GitHub repositories.  When you publish a definition, you are adding a new entry into the version history of that definition stored in one of the repositories that have been saved in the connections list in the Settings pop-up window.
 
 Versions of definitions start at one and increase in whole numbers as each new version is created.  Published versions cannot be changed; any changes are always published as new versions.  Currently you don't need to be already at the latest version of a definition to publish a new version; if the latest version of a cluster is 5, yet you're using version 3 in your current file and have made modifications to it, you can publish that change as version 6.
 
@@ -15,17 +15,18 @@ DefinitionLibrary has a Publish pop-up window from which you can do all of your 
 
 If you have anything other than a single cluster highlighted on your canvas at the time you expand the Library menu by clicking on "Library" in the top menu, the relevant menu item will be displayed as "Publish ..."; if you do have a single cluster highlighted then this item in the menu will be displayed as "Publish selected cluster".
 
-Depending on this, when the Publish pop-up window is displayed, it will either contain information about the current file and *all* the clusters currently on the canvas, or just the selected cluster.
+Depending on this, when the Publish pop-up window is displayed, it will either contain information about the current file and *all* the clusters and Hops definitions currently on the canvas, or just the selected cluster or Hops component.
 
-During the loading of the pop-up window, DefinitionLibrary scans the current definition (on the canvas) as well as all the clusters inside, and any nested inside those, and so on down throughout the entire hierarchy, irrespective of whether the clusters are internal or exported & referenced.  It makes use of Grasshopper's groups (i.e. "this cluster is used __ times") and compares the entire contents of one copy of each group with its published counterpart.  Through this process, it is able to ascertain whether the contents, per group of cluster copies, have changed since they were last retrieved or updated from the library.
+During the loading of the pop-up window, DefinitionLibrary scans the current definition (on the canvas) as well as all the clusters and Hops components inside, and any nested inside those, and so on down throughout the entire hierarchy, irrespective of whether they are internal or external (referenced as an external file).  It makes use of Grasshopper's groups (e.g. "this cluster is used __ times") and compares the entire contents of one copy of each group with its published counterpart.  
+Through this process, it is able to ascertain whether the contents, per group of cluster copies, have changed since they were last retrieved or updated from the library.
 
 There are two options at the top of the window; selecting or de-selecting these will affect the contents of the main list underneath them:
-- Publishable - the file and cluster(s) in this list are all those that have yet to be published to the library and those whose contents have been modified since they were retrieved from the library
-- Identical to published version - the file and cluster(s) in this list exactly match a version of a published definition
+- Publishable - the file, cluster(s) and Hops component(s) in this list are all those that have yet to be published to the library and those whose contents have been modified since they were retrieved from the library
+- Identical to published version - the file, cluster(s) and Hops component(s) in this list exactly match a version of a published definition
 
-If you have cluster A, which contains cluster B, and you haven't specifically altered cluster A but have altered cluster B, then A will also be displayed as a "publishable" cluster, since modifications cause all other clusters, and the top Grasshopper file, further up the hierarchy to be modified. 
+If you have cluster or Hops definition A, which contains cluster or Hops definition B, and you haven't specifically altered A but have altered B, then A will also be displayed as "publishable", since modifications cause all other parent definitions, and the top Grasshopper file, further up the hierarchy to be modified. 
 
-Inside the box of information relating to the file or a cluster, the published name and version will be displayed.  If the contents of the file or cluster are different to its published counterpart, an asterisk will be displayed next to the version.  All copies of a cluster with the same published name and version will be grouped into one entry in this list.  If the cluster is nested inside other clusters, the full paths through the clusters will be displayed when you tick the "More Details" button.
+Inside the box of information relating to the definition, the published name and version will be displayed.  If the contents are different to its published counterpart, an asterisk will be displayed next to the version.  All copies of a cluster with the same published name and version, and all Hops components referencing the same external file will be grouped into one entry in this list.  If the cluster or hops component is nested inside others, the full paths through the hierarchy will be displayed when you tick the "More Details" button.
 
 This box will also contain a text field into which you can add a note.  This note will be displayed next to the version number in all version history lists throughout the plug-in's user interface.  Enter text which will help yourself or your teammates decide which version to use for a future particular situation and/or indicate relevant improvements or salient aspects of that particular version.
 
@@ -66,8 +67,8 @@ Note that for public repositories, you could import/download files but you're no
 ## Publishing new versions of definitions
 There are slight differences in the how the buttons operate for internal and exported & referenced clusters.
 
-### Internal clusters
-Internal clusters can be published at any level.  For example, if cluster A contains B, which intern contains cluster C, then you can choose to publish at any level: either A, B or C.
+### Internal clusters or Hops components
+Internal clusters or Hops components can be published at any level.  For example, if cluster A contains B, which intern contains cluster C, then you can choose to publish at any level: either A, B or C.
 
 ### Exported & Referenced clusters
 Any time a cluster contains at least one exported & referenced cluster, the "Publish" button for all of its "parents" will be disabled until that exported & referenced cluster is published.  This is to ensure the local `.ghcluster` files remain in an up-to-date, healthy state.
