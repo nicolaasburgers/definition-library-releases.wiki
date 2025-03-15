@@ -16,7 +16,7 @@ DefinitionLibrary currently uses [GitHub](https://github.com/) repositories to s
 
 Coming soon: support for storage in SharePoint, OneDrive (both business and personal), file system (network and local folders).
 
-Note: DefinitionLibrary is still in beta mode and certain features will be subject to a license fee from the first production version onwards.
+> Note: DefinitionLibrary is still in beta mode and certain features will be subject to a license fee from the first production version onwards.
 
 # What problems does it solve?
 ## Searchability for your Grasshopper work
