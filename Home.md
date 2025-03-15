@@ -5,10 +5,8 @@ The supported Grasshopper logic types are:
 - files
 - clusters
 - Hops definitions
-
-Coming soon: 
-- snippets - subsets of a Grasshopper file, like an exploded cluster
-- C# & Python source code for script components
+- snippets (coming soon) - subsets of a Grasshopper file, like an exploded cluster
+- C# & Python source code for script components (coming soon)
 
 DefinitionLibrary currently uses [GitHub](https://github.com/) repositories to store:
 - definitions - files, clusters & Hops definitions and snippets (coming soon)
@@ -34,17 +32,18 @@ Doing the above doesn't handle versions and allow you to both improve the logic 
 DefinitionLibrary offers protected version histories and a quicker, smoother way to re-use these in other files; by searching for them from the library and pressing "import", all from within Grasshopper.
 
 ## Real-time collaboration
-
+Sharing updates to shared logic across multiple people working together is currently difficult; DefinitionLibrary allows your colleagues to see your updates to the shared library instantly and optionally update their version to your latest, or leave it until a convenient time.
 
 # How does it work?
 ## Overview
-DefinitionLibrary uses one or more GitHub repositories to store:
-- files, clusters and Hops definitions in binary format
-- meta-data for each definition in text file format
-- descriptions of clusters in markdown format
-The set of GitHub repository URLs is known as the 'library'.
+DefinitionLibrary uses one or more GitHub repositories, and coming soon:
+- Document libraries within SharePoint sites
+- Shared folders in OneDrive (business and personal)
+- Folders on the local or network drives
 
-Currently, you will need to create a GitHub account.  If you're working individually, or if you're the digital leader of your team, you will need to use the GitHub website to create one or more repositories and to obtain an ID to use in authentication by the plug-in.  This only needs to be done once.  Access to the repositories is controlled within the GitHub website by the owner of each repository.
+The set of these locations is known as the 'library'.
+
+To store in GitHub, you will need to create a GitHub account.  If you're working individually, or if you're the digital leader of your team, you will need to use the GitHub website to create one or more repositories and to obtain an ID to use in authentication by the plug-in.  This only needs to be done once.  Access to the repositories is controlled within the GitHub website by the owner of each repository.
 
 > Important note for more technical readers familiar with git: DefinitionLibrary does *not* create a local clone of any repository.  The word 'publishing' refers to the plug-in using the GitHub API to upload file/cluster content to GitHub's servers.  A 'local copy' is a copy of the file saved on a hard disk or network drive, where the link to the library is saved in Document Properties → Revisions rather than any git mechanism such as a cloned repository.  Essentially, the plug-in uses GitHub (through its API) as a remote storage mechanism rather than the usual pattern involving local cloned repositories pushing to/pulling from remote repositories.
 
