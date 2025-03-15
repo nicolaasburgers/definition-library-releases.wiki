@@ -1,17 +1,40 @@
 # What is DefinitionLibrary?
-DefinitionLibrary is a plug-in for [Rhino 3D](https://www.rhino3d.com/)/[Grasshopper](https://www.rhino3d.com/features/#grasshopper) which provides an external library with version histories and searchable meta-data to which you can publish and retrieve your Grasshopper files, clusters and Hops definitions.  DefinitionLibrary currently uses [GitHub](https://github.com/) repositories to store definitions (files, clusters & Hops definitions) and meta-data and offers all library-related actions inside pop-ups and other visual tools inside the Grasshopper window itself.
+DefinitionLibrary is a plug-in for [Rhino 3D](https://www.rhino3d.com/)/[Grasshopper](https://www.rhino3d.com/features/#grasshopper) which allows you to store your Grasshopper logic into searchable, versioned cloud storage that you manage from within Grasshopper.
+
+The supported Grasshopper logic types are:
+- files
+- clusters
+- Hops definitions
+
+Coming soon: 
+- snippets - subsets of a Grasshopper file, like an exploded cluster
+- C# & Python source code for script components
+
+DefinitionLibrary currently uses [GitHub](https://github.com/) repositories to store:
+- definitions - files, clusters & Hops definitions and snippets (coming soon)
+- meta-data - published name, tags, author, maintainer, date, plug-ins used
+- documentation - in plain text or markdown
+- C#/IronPython/Python 3 source code (coming soon)
+
+Coming soon: support for storage in SharePoint, OneDrive (both business and personal), file system (network and local folders).
+
+Note: DefinitionLibrary is still in beta mode and certain features will be subject to a license fee from the first production version onwards.
 
 # What problems does it solve?
-## Searchability for files, clusters and Hops definitions
-It is currently difficult for individuals and teams who maintain a set of Grasshopper files and clusters to be able to search their library to find a file, cluster or Hops definition.  DefinitionLibrary enables users to apply tags to them, and search for them using names, tags, author (for teams) and other meta-data.
+## Searchability for your Grasshopper work
+Currently there is no way to name and add tags to your Grasshopper files, clusters, Hops definitions, snippets and scripts and store them in searchable locations you can access from within Grasshopper itself.
 
-## Safe & efficient re-use of clusters and Hops definitions
+## Safe & efficient re-use of Grasshopper logic
 Without DefinitionLibrary:
-- re-using clusters would be done by either copying-and-pasting clusters from one context to another, or exporting clusters to file and referencing them. The former requires any improvements to be applied separately for each instance, and the latter doesn't allow you to control which version of the cluster is used for each reference
-- re-using Hops definitions would be done by copying-and-pasting Hops components from one file to another or manually copying and setting file paths to newly-added Hops definition
-Doing the above doesn't handle versions and in some cases could cause a change to a shared definition to affect other people's files. DefinitionLibrary offers protected version histories and a quicker, smoother way to re-use these in other files; by searching for them from the library and pressing "import".
+- re-using clusters, snippets or code scripts could be done by copying and pasting from one file to another, but that makes it difficult to apply improvements across multiple files
+- re-using clusters could also be done by exporting clusters to file and referencing them but changing such a cluster in one file affects other file that reference the same cluster, which might not always be what you want
+- re-using Hops definitions could also be done by manually copying and setting file paths to newly-added Hops definition, but that is a bit fiddly to do
 
-## Real-time colla
+Doing the above doesn't handle versions and allow you to both improve the logic and allow you to control the version of it that is used in every instance in every file.
+DefinitionLibrary offers protected version histories and a quicker, smoother way to re-use these in other files; by searching for them from the library and pressing "import", all from within Grasshopper.
+
+## Real-time collaboration
+
 
 # How does it work?
 ## Overview
