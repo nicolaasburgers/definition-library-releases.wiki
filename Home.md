@@ -8,13 +8,11 @@ The supported Grasshopper logic types are:
 - snippets (coming soon) - subsets of a Grasshopper file, like an exploded cluster
 - C# & Python source code for script components (coming soon)
 
-DefinitionLibrary currently uses [GitHub](https://github.com/) repositories to store:
+DefinitionLibrary uses [GitHub](https://github.com/) repositories, with support for SharePoint, OneDrive (business and personal) and local and network folders coming soon to store:
 - definitions - files, clusters & Hops definitions and snippets (coming soon)
 - meta-data - published name, tags, author, maintainer, date, plug-ins used
 - documentation - in plain text or markdown
 - C#/IronPython/Python 3 source code (coming soon)
-
-Coming soon: support for storage in SharePoint, OneDrive (both business and personal), file system (network and local folders).
 
 > Note: DefinitionLibrary is still in beta mode and certain features will be subject to a license fee from the first production version onwards.
 
@@ -32,14 +30,15 @@ Doing the above doesn't handle versions and allow you to both improve the logic 
 DefinitionLibrary offers protected version histories and a quicker, smoother way to re-use these in other files; by searching for them from the library and pressing "import", all from within Grasshopper.
 
 ## Real-time collaboration
-Sharing updates to shared logic across multiple people working together is currently difficult; DefinitionLibrary allows your colleagues to see your updates to the shared library instantly and optionally update their version to your latest, or leave it until a convenient time.
+Sharing updates to shared logic across multiple people working together is currently difficult; DefinitionLibrary allows your colleagues to see your updates to the shared library instantly and optionally update their version of a published cluster/definition/script to your latest, or leave it until a convenient time.
 
 # How does it work?
 ## Overview
-DefinitionLibrary uses one or more GitHub repositories, and coming soon:
-- Document libraries within SharePoint sites
-- Shared folders in OneDrive (business and personal)
-- Folders on the local or network drives
+DefinitionLibrary uses one or more locations of these types:
+- GitHub repositories
+- Document libraries within SharePoint sites (coming soon)
+- Shared folders in OneDrive for business and personal (coming soon)
+- Folders on the local or network drives (coming soon)
 
 The set of these locations is known as the 'library'.
 
@@ -47,37 +46,41 @@ To store in GitHub, you will need to create a GitHub account.  If you're working
 
 > Important note for more technical readers familiar with git: DefinitionLibrary does *not* create a local clone of any repository.  The word 'publishing' refers to the plug-in using the GitHub API to upload file/cluster content to GitHub's servers.  A 'local copy' is a copy of the file saved on a hard disk or network drive, where the link to the library is saved in Document Properties → Revisions rather than any git mechanism such as a cloned repository.  Essentially, the plug-in uses GitHub (through its API) as a remote storage mechanism rather than the usual pattern involving local cloned repositories pushing to/pulling from remote repositories.
 
-When publishing a definition (file, cluster or Hops definition) to the library, it's converted to a binary `.gh` file (if it's not already) and, together with a meta-data text file and (optionally) a description markdown file, are uploaded and added to one of the GitHub repositories.  Each time a new version is published, a new copy of that those files are updated and added to the library to sit alongside previous versions.  After a version is created, the Grasshopper definition nor its meta-data cannot be modified. The description markdown files are slightly different in that they are independent of versions; there is only one updated copy per definition.
+When publishing a definition (file, cluster, Hops definition or snippet) to the library, it's packaged as a binary `.gh` file and added to a chosen location. Similarly, when publishing script code, it's modified slightly to enable easier integration into external codebases and added to a chosen location.
+Each time a new version is published, it is added to the version history. After a version is created, it cannot be modified, and its version-specific meta data is immutable. The description markdown files, however, are independent of versions; there is only one updated copy per published definition/script code and only the latest version is ever shown.
 
-The content of your GitHub repositories are visible outside Grasshopper - they each have a URL that you can browse to using a browser.
+The content of your published definitions and code are visible and accessible (within your permission limits configured on the relevant platform) outside Grasshopper.
 
-The library acts as an external source-of-truth for your definitions.  If you want to run a file from the library, it needs to be downloaded first.  If you want to use a cluster from the library, the content is downloaded and inserted into a new local cluster in your file.  If you want to use a Hops definition from the library, the definition is downloaded as a `.gh` file and set as the `path` value in a new local Hops component in your file.
+The library acts as an external source-of-truth for your definitions and script code.  If you want to run anything from the library, it needs to be downloaded first.  If you want to use a cluster from the library, the content is downloaded and inserted into a new local cluster in your file.  If you want to use a Hops definition from the library, the definition is downloaded as a `.gh` file and set as the `path` value in a new local Hops component in your file.  If you want to run script code from the library, the plug-in creates the appropriate script component and injects the source code.
 
-Each of these maintains a connection with the library through data stored in its own Document → Properties → Revisions list.
-If you're using a published file then after publishing a new version of it, you could delete that local copy because there is a copy of that stored in the library that you can always re-download and use at that particular version.
+If you're using a published definition or script, you could delete that local copy and re-import it anew, at any particular version, from the library.
 
 ## Visual elements in the Grasshopper window and canvas
 The plug-in adds a new Library menu to the top menu bar in the Grasshopper window and offers most of the library actions (downloading/importing, publishing, and so on) inside pop-up windows that it displays when those new menu options are clicked.  It also displays file and version in the menu bar if the current file has been published to the library and displays the name and version above every cluster or Hops component which has been published to the library.
 
 ## Communication with the external library
-DefinitionLibrary uses the GitHub API to read and write information to the GitHub repositories.  The URLs and authentication data it needs to communicate with the API are stored in a settings file on your hard disk.
+DefinitionLibrary uses the GitHub API and the Microsoft Graph API to read and write information to the GitHub repositories and SharePoint/OneDrive locations, respectively.  The URLs and authentication data it needs to communicate with the API are stored in a settings file on your hard disk.
 
-For each file, cluster and Hops component, its Document → Properties → Revisions entry tells the plug-in where to look in the library to find its meta-data and information about its published version history.  It is possible to tamper with this and break the connection with the library but this method is the best way to prevent accidental severing of key information.
+Each instance of a published file, cluster, Hops definition, snippet or script maintains a connection with the library through data stored within itself:
+- for files, clusters and Hops definitions: in its own Document → Properties → Revisions list
+- for snippets: in the Description field of the group
+- for script code: in the Description or the Tooltip of the script component
 
 # Principles guiding its design
 These are the values, assumptions and principles that are driving the design and structure of the DefinitionLibrary plug-in:
 1.  Avoid locking users into proprietary storage platforms:
-    - GitHub is part of the Internet 'furniture', robust and well supported, which makes it very much more preferable than this plug-in requiring the users to lock themselves into a storage solution that the DefinitionLibrary controls
+    - GitHub, SharePoint and OneDrive are robust, well known and well supported
+    - common platforms like the above enable users to easily access their published work without using the plug-in
     - Using a non-proprietary platform for storage avoids a lot of extra work that would be necessary for the DefinitionLibrary
-2.  As many actions as possible, other than the minimum required to be done on the GitHub website, should be available from within the Grasshopper window itself
-3.  The GitHub set-up and authentication should be as easy as possible
+2.  As many actions as possible should be available from within the Grasshopper window itself
+3.  The GitHub, SharePoint and OneDrive set-up and authentication should be as easy as possible
 4.  The Grasshopper files, clusters and Hops definitions to be as portable as possible:
     - they shouldn't all need to be saved in one particular location (locally or on the network) for the plug-in to use them in relation to the library; i.e. avoid local clones of repositories
     - they should be able to be exchanged with people who *don't* have DefinitionLibrary installed
 5.  The plug-in shouldn't try to cover all bases when it comes to communication between (human) teammates 
     - it should display information and guidance in the user interface where it's not onerous to implement and where it would increase efficiency, but not aim to enable a team to completely rely on this information & guidance in place of human interaction and coordination - human interaction within a team is vital!
 6.  Good faith is assumed among teammates
-    - in terms of restricting access to your definitions at all, it should use GitHub's inherent security mechanisms to control access; however, within a team, just do enough to prevent accidental actions that compromise data integrity rather than promise it can withstand actions in bad faith
+    - in terms of restricting access to your definitions at all, it should use GitHub's or SharePoint/OneDrive's inherent security mechanisms to control access; however, within a team, just do enough to prevent accidental actions that compromise data integrity rather than promise it can withstand actions in bad faith
 7.  Avoid being too "techy" in the way functionality is presented 
     - the assumed audience for this plug-in are those who are skilled in creating Grasshopper definitions rather than professional software developers or administrators, so the language and packaging of functionality should be composed to suit that level of technical skill (and no higher) wherever possible
 8.  Making functionality easier to use, for more people, is more important than optimal use of technology - this plug-in doesn't aim to use git and GitHub in the standard software-engineering way (like making local copies of repositories) and it doesn't optimise for minimal storage space; any available effort is prioritised towards creating value for a wider set of users 
