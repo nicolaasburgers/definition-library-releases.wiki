@@ -8,7 +8,7 @@ The supported Grasshopper logic types are:
 - snippets (coming soon) - subsets of a Grasshopper file, like an exploded cluster
 - C# & Python source code for script components (coming soon)
 
-DefinitionLibrary uses [GitHub](https://github.com/) repositories, with support for SharePoint, OneDrive (business and personal) and local and network folders coming soon to store:
+DefinitionLibrary uses [GitHub](https://github.com/) repositories, with support for SharePoint, OneDrive (business and personal) and local and network folders coming soon, to store:
 - definitions - files, clusters & Hops definitions and snippets (coming soon)
 - meta-data - published name, tags, author, maintainer, date, plug-ins used
 - documentation - in plain text or markdown
