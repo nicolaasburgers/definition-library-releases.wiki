@@ -78,7 +78,7 @@ Particularly relevant concepts are:
 For OneDrive, DefinitionLibrary recognises any shared folder, at any point in the folder hierarchy.  All access to shared folders, for both internal and external use, is done through links that are generated within the OneDrive platform, on the page for relevant folder loaded in the browser.
 
 ### Within teams
-Access permissions to particular shared folders are carried out by your IT administrator using Microsoft accounts that are members of the company in conjunction with specifically adding colleagues in the access list of a link.
+Access permissions to particular shared folders are carried out by your IT administrator using Microsoft accounts that are members of the company in conjunction with specifically adding colleagues in the access li.t of a link.
 
 OneDrive personal is not recommended within a business.
 
@@ -87,3 +87,8 @@ External users can be added to specific shared folders in the access list of a l
 
 ### With the general public
 Shared folders can be made available for the general public only through "anyone with the link" sharing.
+
+## Network file system
+Network shared folders can be used as a location for file storage as part of the library.  They can either be a mapped drive or paths starting with `\\`. Currently DefinitionLibrary has only been tested with for permission configurations which don't result in a pop-up login screen for any users accessing the network location.
+
+Access is only ever intended for colleagues within an organisation and is configured through the IT administrator.  Implementing any solution which opens access to external parties or the general public is not recommended.
