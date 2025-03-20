@@ -5,6 +5,9 @@ This documentation uses some terms and references concepts which might be new to
 #### Definition
 This is the general term for the content of Grasshopper files (`.gh`) and clusters (either present just in the file or exported and referenced as `.ghcluster` files).
 
+#### Document library (SharePoint)
+Not to be confused with the concept of the library, which refers to the set of locations storing published definitions and script code, a SharePoint document library is a particular type of resource that can exist inside a SharePoint site.
+
 #### Disconnect
 This denotes the 'forgetting' of any connection that a file or cluster has to the library; this involves the deletion of the information contained within that file or cluster which tells the plug-in where to find its published counterpart in the library (namely, the URL of the repository, its published name and version).
 
@@ -32,16 +35,16 @@ The collection of GitHub repositories configured to store your files, meta data 
 A cluster (either as internal or exported & referenced) used inside a definition.  This includes clusters at any level beyond that - i.e. a cluster inside a cluster, inside a cluster, inside a cluster and so on.  When you search for a definition, you can search by nested clusters, which will return all definitions which contain instances of a specific cluster.
 
 #### Private repository
-A repository that is only visible to you or to your team.
+A GitHub repository that is only visible to you or to your team.
 
 #### Public repository
-A repository that is visible to the wider world.  Anyone who has DefinitionLibrary installed and knows the URL of a public repository (which has been populated by someone using DefinitionLibrary) can access the definitions stored on there, without needing to be part of the author's team or be connected to the author in any way.
+A GitHub repository that is visible to the wider world.  Anyone who has DefinitionLibrary installed and knows the URL of a public repository (which has been populated by someone using DefinitionLibrary) can access the definitions stored on there, without needing to be part of the author's team or be connected to the author in any way.
 
 #### Publish
-The act of sending the definition contents to GitHub for it to store as a new definition (version 1) or creation of a new version of an existing definition
+The act of sending the contents of a definition, or (coming soon) the source code of a C# or Python script component to a storage location (e.g. GitHub) for it to store as a new immutable version in the version history of that definition/code.
 
 #### Repository
 A storage resource in the cloud set up within a GitHub account, used to store files and the version history of these files.  The version history also includes labels, also known as called tags (GitHub tags, not to be confused with tags used in the search function of DefinitionLibrary) and branches.
 
 #### Update
-The act of comparing the content of a cluster that is saved in the library and either reverting back to the contents saved against that current version or updating to a new version or rolling back to a previous version.
+The act of comparing the content of a cluster, Hops definition or (coming soon) a script component that is saved in the library and either reverting back to the contents saved against that current version or updating to a new version or rolling back to a previous version.
