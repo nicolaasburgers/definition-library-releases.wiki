@@ -74,11 +74,14 @@ SharePoint isn't generally recommended as a means of hosting publicly-accessible
 Particularly relevant concepts are:
 - OneDrive shared folders
 - OneDrive personal vs business
+- OneDrive folder sync
 
 For OneDrive, DefinitionLibrary recognises any shared folder, at any point in the folder hierarchy.  All access to shared folders, for both internal and external use, is done through links that are generated within the OneDrive platform, on the page for relevant folder loaded in the browser.
 
+It is recommended that you use folders that are **not** generally sychronised to local copies using the OneDrive folder sync.  Owners of folders being used for DefinitionLibrary and shared to colleagues should apply sync restrictions to avoid them maintaining local copies of the file hierarchy.  Having local synchronised copies creates the possibility that a file or folder is accidentally altered/moved/deleted/added-to in a way that breaks the assumptions that the plug-in makes about the storage locations it uses and therefore could result in some loss of data & access to data through DefinitionLibrary.
+
 ### Within teams
-Access permissions to particular shared folders are carried out by your IT administrator using Microsoft accounts that are members of the company in conjunction with specifically adding colleagues in the access li.t of a link.
+Access permissions to particular shared folders are carried out by the owners of those folders and before sharing a OneDrive for business URL to colleagues, for best results with DefinitionLibrary, the owner should ensure the relevant individual users or user groups have been added explicitly to that folder's access list in the share link pop-up.
 
 OneDrive personal is not recommended within a business.
 
