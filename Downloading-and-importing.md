@@ -1,9 +1,13 @@
 ## Overview
 The Import/manage window is where you are able to search the library; it acts as a sort of catalogue of definitions (files, clusters, Hops definitions and snippets) and script code (C#, IronPython and Python 3).
 
+All definitions can be imported as snippets (coming soon) and if they're clusterable and/or hopable they can be imported as clusters and Hops definitions, respectively.
+
+Script code (coming soon) can be imported as script components.  During the import process, the plug-in creates a script component, injects it with the script code and adds it to the file open in the canvas.
+
 All types of definitions, including clusters and snippets, can be downloaded as files.  When you download a definition, a local Grasshopper file (with extention `.gh`) of the definition is created.  If the chosen definition version was published as a cluster, then you will see cluster input components in the `.gh` file, and similarly you will see the input and output parameters needed for Hops definitions if that was the form it was in when it was published.
 
-You can't download C# and Python script code, they can only be imported into the current file on the canvas.
+At this point you can't download C# or Python script code through the plug-in and can only be imported as script components.
 
 ## Content
 ### Clusterable and Hopable definitions
@@ -17,6 +21,15 @@ If you remove all of these cluster input/output components and publish this as a
 
 ### Snippets
 Snippets need not have any input or outputs components and as such, any definition can be imported as a snippet.  Snippets can only be published from groups on the canvas; the resulting definition in the library does **not** include this outer group, although it does contain all subgroups.
+
+### Script code
+The plug-in recognises these as essentially separate languages:
+- C# - saved in the library as `*.cs` files inside the `cs` directory
+- IronPython / GHPython - saved in the library as `*.py` files inside the `py2` directory
+- Python 3 - saved in the library as `*.py` files inside the `py3` library
+
+DefinitionLibrary automatically recognises the language and creates script components accordingly, so for example: an IronPython script component published to the library will be imported as a GhPython component in Rhino 7, and as an IronPython component in Rhino 8.
+Note that Python 3 script code cannot be imported into a file using Rhino 7 Grasshopper as it doesn't support Python 3.
 
 ## Descriptions
 
