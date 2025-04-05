@@ -43,6 +43,10 @@ A GitHub repository that is visible to the wider world.  Anyone who has Definiti
 #### Publish
 The act of sending the contents of a definition, or (coming soon) the source code of a C# or Python script component to a storage location (e.g. GitHub) for it to store as a new immutable version in the version history of that definition/code.
 
+#### Registered App (SharePoint & OneDrive)
+Similar to the GitHub OAuth App, a Registered App in the context of SharePoint or OneDrive is an entity created in Microsoft Azure which represents the application (in this case, the DefinitionLibrary plug-in in Grasshopper) that is accessing your Microsoft resources.  Each Registered App has a unique Client ID and also in some cases a Tenant ID.  
+It is essentially a "doorway" into the Microsoft platform that the plug-in uses to authenticate but importantly, it is restricted to act within your own rights and permissions.
+
 #### Repository
 A storage resource in the cloud set up within a GitHub account, used to store files and the version history of these files.  The version history also includes labels, also known as called tags (GitHub tags, not to be confused with tags used in the search function of DefinitionLibrary) and branches.
 
