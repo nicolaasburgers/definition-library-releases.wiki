@@ -13,14 +13,14 @@ This denotes the 'forgetting' of any connection that a file or cluster has to th
 
 #### GitHub OAuth App
 An OAuth App is an entity you can create on the GitHub platform which represents the application (in this case, the DefinitionLibrary plug-in in Grasshopper) that is accessing the GitHub platform.  Each OAuth App has a unique Client ID.  Importantly, it does not represent you as a user, or an organisation: it is essentially a "doorway" into the platform that the plug-in uses to authenticate.  OAuth Apps offer the ability for an entire class of "clients" (i.e. a set of DefinitionLibrary instances) to communicate with GitHub to be revoked in one action.
-Each GitHub user and organisation can create multiple OAuth Apps, although only one is needed for DefinitionLibrary to communicate with GitHub.  Any user can use the Client ID of any other user's OAuth App (if they've shared it with them) to successfully communicate with GitHub using DefinitionLibrary.  However, in the case of GitHub organisations, they have the unique ability to restrict their repositories from being accessed through OAuth Apps not owned by that organisation.
+Each GitHub user and organisation can create multiple OAuth Apps, although only one is needed for DefinitionLibrary to communicate with GitHub.  Any user can use the Client ID of any other user's OAuth App (if they've shared it with them) to successfully communicate with GitHub using DefinitionLibrary.  However, in the case of GitHub organizations, they have the unique ability to restrict their repositories from being accessed through OAuth Apps not owned by that organization.
 
-#### GitHub Organisation
-An entity created to exist on the GitHub platform alongside individual user accounts.  GitHub organisations can own its own repositories and offers planning and tracking features.  GitHub organsiations have the ability to create teams of users and there are more ways to control access to repositories. 
-One key aspect of GitHub organisations is that they can restrict which OAuth Apps can access its repositories, which is not the case with repositories owned by user accounts.
+#### GitHub Organization
+An entity created to exist on the GitHub platform alongside individual user accounts.  GitHub organizations can own its own repositories and offers planning and tracking features.  GitHub organizations have the ability to create teams of users and there are more ways to control access to repositories. 
+One key aspect of GitHub organizations is that they can restrict which OAuth Apps can access its repositories, which is not the case with repositories owned by user accounts.
 
 #### GitHub user
-When you create a GitHub account as an individual, you create a user account.  Any repository you created will be owned by you as a private or public repository.  GitHub organisations can be created while logged in as a user.
+When you create a GitHub account as an individual, you create a user account.  Any repository you created will be owned by you as a private or public repository.  GitHub organizations can be created while logged in as a user.
 
 #### Internal clusters
 If a cluster is only stored in its host definition and *not* exported and referenced, then it's called an internal cluster.
@@ -50,5 +50,15 @@ It is essentially a "doorway" into the Microsoft platform that the plug-in uses 
 #### Repository
 A storage resource in the cloud set up within a GitHub account, used to store files and the version history of these files.  The version history also includes labels, also known as called tags (GitHub tags, not to be confused with tags used in the search function of DefinitionLibrary) and branches.
 
+#### Shared Folder
+Both forms of OneDrive (personal and business) enables sharing by folder as the main mechanism of sharing with others. For OneDrive for business, permissions for people can be assigned through group memberships as well as explicit individuals, but for personal OneDrive, they need to be added as individuals.
+
+#### Snippet
+In the general sense, a snippet is a portion of a Grasshopper file - a subset of all the components/parameters/etc and connections between them. In the context of DefinitionLibrary, it's a portion of a Grasshopper file that's contained within a group that meets certain requirements:
+- all components/parameters within the rectangular bounds of the group have been added to the group itself
+- all components/parameters in the group aren't members of any other group which aren't also wholly contained in the group; i.e. there can't be partial overlap of any other groups
+There is one exception to the previous point, to enable nested snippets: 
+- a snippet is recognised as nested by DefinitionLibrary if the nested snippet group itself is a member of the parent snippet but none of its actual components/parameters are members of the parent snippet group.
+
 #### Update
-The act of comparing the content of a cluster, Hops definition or (coming soon) a script component that is saved in the library and either reverting back to the contents saved against that current version or updating to a new version or rolling back to a previous version.
+The act of comparing the content of a cluster, Hops definition, snippet (coming soon) or a script component (coming soon) that is saved in the library and either reverting back to the contents saved against that current version or updating to a new version or rolling back to a previous version.
