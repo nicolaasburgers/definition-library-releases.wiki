@@ -53,6 +53,9 @@ A storage resource in the cloud set up within a GitHub account, used to store fi
 #### Shared Folder
 Both forms of OneDrive (personal and business) enables sharing by folder as the main mechanism of sharing with others. For OneDrive for business, permissions for people can be assigned through group memberships as well as explicit individuals, but for personal OneDrive, they need to be added as individuals.
 
+#### Slug
+A slug is a formatted counterpart of the published name, used to avoid technical risks related to special characters, spaces and others, when communicating with storage platforms. To arrive at a slug, all capital letters are made lower case, anything other than letters (a-z), numbers (0-9) and a hyphen are removed, and spaces are replaced with an underscore. For example: the slug of "Rotating-Arm 50.1_ex" would be `rotating-arm_501ex`.
+
 #### Snippet
 In the general sense, a snippet is a portion of a Grasshopper file - a subset of all the components/parameters/etc and connections between them. In the context of DefinitionLibrary, it's a portion of a Grasshopper file that's contained within a group that meets certain requirements:
 - all components/parameters within the rectangular bounds of the group have been added to the group itself
