@@ -4,7 +4,7 @@ This page is for users with advanced knowledge of git and a high level of genera
 ## Modification of GitHub Repositories
 This section describes actions you can undertake outside of Grasshopper and therefore not using DefinitionLibrary but which will nevertheless be recognised and work seamlessly with DefinitionLibrary.
 
->**Important note: currently only operations for GitHub repositories have been tested. It is not recommended to try the equivalent of anything described in this page for SharePoint, OneDrive or file system storage locations.**
+**Important note: currently only operations for GitHub repositories have been tested. It is not recommended to try the equivalent of anything described in this page for SharePoint, OneDrive or file system storage locations.**
 
 There are situations where contributing content to the library, particularly source code for script components, is most efficiently done outside of Grasshopper itself. One example is source code configured to be tested as part of automated test suites.
 
