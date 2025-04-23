@@ -50,7 +50,7 @@ Meta data files are named as their slug followed by `.metadata.txt` and has a be
 The first section has no header names and is parsed with specific rules for the position of essential values. This section must be at the top of the file.
 
 ```
-< Human-reabdable published name >,< version >
+< Human-readable published name >,< version >
 < Clusterable >,< Hopable >
 < Maintainer login name>
 ```
@@ -98,6 +98,41 @@ A:
 </blockquote>
 
 ### C# script code format
+Both the Rhino 7 and 8 C# source code is converted into this same format to make them maximally interchangeable between Rhino versions, enabling code published from Rhino 8 to be imported into Rhino 7, and vice versa.
+
+The `@GH_Input` and `@GH_Output` comment lines (more information below) correspond to the inputs arguments to the `RunScript` method and the outputs displayed in the component on the canvas and are only present if there is at least one non-default aspect, or an aspect that is not already decipherable from the signature itself, such as the persistent data stored against the input or whether the input or output is flattened, grafted, etc.
+
+Note that the `RunScript` method might be private in the code viewer in Grasshopper, but it is converted to public when published to facilitate being called by other callers as part of another codebase.  Also, the slug is incorporated into the name of the class for similar reasons, to avoid multiple scripts from clashing when integrated into another codebase.
+
+```
+<@GHInput: comment lines>
+<@GHOutput: comment lines>
+
+<non-standard usings>
+
+public class Script_Instance_< slug > : GH_ScriptInstance
+{
+    public void RunScript(
+        < input arguments >)
+    {
+        < main method code >
+    }
+
+    < other methods >
+}
+```
+**slug:** the slug is inserted into the class name during publishing and removed during importing
+
+**@GHInput and @GHOutput:** these can be absent or as one comment line for each input and output starting as `// @GHInput:` or `// @GHOutput`, respectively, with this format:
+
+`// @GHInput: < input name > [Reverse=< value >; Flatten=< value >; Simplify=< value >; Graft=< value>; Default=< value >]`
+
+If this line is included at all, the input name must exist but the rest are option and only appears if the boolean values are true and if the default (persistent) data exists and is of a primitive data type (integer, number, boolean or string).  
+An example of this for a C# input is:
+
+`// @GHInput: x [Reverse=true; Default=Branch{0;0}:[1,2]|Branch{0;1}:[3]]`
+
+Unlike for Python, the access value (item, list or tree) is not part of these comments because the plug-in can glean them from the RunScript method signature.
 
 ### GhPython/IronPython format
 
