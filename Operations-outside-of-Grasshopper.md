@@ -137,7 +137,7 @@ An example of this for a C# input is:
 Unlike for Python, the access value (item, list or tree) is not part of these comments because the plug-in can glean them from the RunScript method signature.
 
 ### Python formats
-Unlike for C#, for the variants of Python, GhPython (Rhino 7) and IronPython (Rhino 8), the plug-in applies fewer transformations of the code itself, but it does add still `@GHInput` and `@GHOutput` comment lines when necessary, which is added to the published copy stored in the library but removed when injecting into a script component on the canvas.
+Unlike for C#, for the variants of Python, GhPython (Rhino 7) and IronPython (Rhino 8), the plug-in applies fewer transformations of the code itself, but it nevertheless does add `@GHInput` and `@GHOutput` comment lines when necessary, which is added to the published copy stored in the library but removed when injecting into a script component on the canvas.
 
 For a Python 3 script, if it is in SDK mode, however, those comment lines might be shorter because the SDK mode for Python 3 has more information encoded into its `RunScript` method signature.
 
