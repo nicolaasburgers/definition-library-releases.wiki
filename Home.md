@@ -12,7 +12,13 @@ You can publish content from the canvas and import content from the library onto
     - IronPython: from inside GhPython script components (Rhino 7) and IronPython components (Rhino 8)
     - Python 3: from inside Python 3 script components (Rhino 8 only)
 
-DefinitionLibrary uses GitHub repositories, SharePoint document libraries, OneDrive (business and personal) and local and network folders. In addition to content, it stores:
+DefinitionLibrary can connect to and use the following cloud storage types:
+- GitHub: private, internal and public repositories under an individual's account or within a GitHub organisation
+- SharePoint: document libraries inside a site (so go to the homepage of a SharePoint site, and "Add New" -> "Document library" -> blank)
+- OneDrive (business and personal): any folder which you share through the creation of a sharing link
+- Local and network folders
+
+In addition to content, it stores:
 - meta-data - published name, tags, author, maintainer, date, plug-ins used
 - documentation - in plain text or markdown
 
