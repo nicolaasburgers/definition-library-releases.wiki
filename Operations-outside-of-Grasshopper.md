@@ -15,7 +15,7 @@ There are several operations for contributing and modifying content stored in Gi
 In order to ensure DefinitionLibrary continues to run smoothly for you and your colleagues, as you make changes, it is important to be aware of what the plug-in assumes to be the case in any GitHub repo it communicates with.
 
 ### Dedicated branches
-Each published Grasshopper or source code content has a slug, which is a git-friendly version of the published name (refer to the glossary for more information on slugs). The slug, and the name, should be unique across the whole library.
+Each published Grasshopper or source code content has a slug, which is a git-friendly version of the published name (refer to [Concepts and Terminology](https://github.com/nicolaasburgers/definition-library-releases/wiki/Concepts-and-terminology) for more information on slugs). The slug, and the name, should be unique across the whole library.
 
 DefinitionLibrary assumes, for each individual published content, that there exists a branch with the identical name as its slug. This branch should exist for the life of that definition/script code and removed when the definition/script code is removed from the library. 
 
