@@ -1,5 +1,5 @@
 ## Overview
-'Publishing' to the library refers to adding or creating a new version of a Grasshopper definition (file, cluster, Hops definition or snippet) or (conibg soon) script code to a GitHub repository, (and coming soon:) SharePoint document library, OneDrive shared folder or a folder in local drive or on the network. 
+'Publishing' to the library refers to adding or creating a new version of a Grasshopper definition (file, cluster, Hops definition or snippet) or script code to a GitHub repository, SharePoint document library, OneDrive shared folder or a folder in local drive or on the network. 
 When you publish, you are adding a new entry into the version history of that definition or script code.
 Versions start at one and increase in whole numbers as each new version is created. Content at each published version cannot be changed; any changes are published as new versions.
 
@@ -11,7 +11,7 @@ Any time a cluster is published, the relevant local `.gh` and `.ghcluster` files
 ### DefinitionLibrary UI
 DefinitionLibrary has a Publish pop-up window from which you can do all of your publishing, including both adding new content and new versions of existing content in the library.  The pop-up is displayed when you click on "Publish ..." or "Publish selected cluster" in the Library menu.
 
-When you click the Library menu, if you have a single cluster, Hops definition, (coming soon:) snippet or script component selected, you'll see a "Publish selected" option; otherwise this will be displayed as "Publish ..."
+When you click the Library menu, if you have a single cluster, Hops definition, snippet or script component selected, you'll see a "Publish selected" option; otherwise this will be displayed as "Publish ..."
 
 Depending on this, when the Publish pop-up window is displayed, it will either contain information about the current file and *all* the publishable content or just the selected one and its nested publishable content.
 
