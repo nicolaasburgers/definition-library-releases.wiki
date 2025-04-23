@@ -26,7 +26,7 @@ DefinitionLibrary assumes, for each individual published content, that there exi
 The plug-in itself always commits changes on the branch and uses pull requests to apply the changes for any new version, which could consist of:
 - content files (`.gh`, `.cs` or `.py`)
 - metadata files (`.metadata.txt`)
-- description markdown (`.md`)
+- description markdown (`.description.md`)
 to the `main` branch in one atomic operation.
 
 Strictly speaking, once the branch is created, it will recognise changes to content files committed directly on the `main` branch but it is recommended that the branch be used to commit manual changes, and that it is merged using a pull request to the `main` branch.
