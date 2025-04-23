@@ -14,7 +14,8 @@ You can publish content from the canvas and import content from the library onto
 
 DefinitionLibrary can connect to and use the following cloud storage types:
 - GitHub: private, internal and public repositories under an individual's account or within a GitHub organisation
-- SharePoint: document libraries inside a site (so go to the homepage of a SharePoint site, and "Add New" -> "Document library" -> blank)
+- SharePoint: document libraries inside a site
+> create a site in your company's SharePoint, go to its home page, select "Add New" -> "Document library" -> blank
 - OneDrive (business and personal): any folder which you share through the creation of a sharing link
 - Local and network folders
 
