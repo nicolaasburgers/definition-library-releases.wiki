@@ -39,6 +39,17 @@ Unlike content and metadata files, the description markdown files are intended t
 
 Therefore, strictly speaking you can update these on the `main` branch too but it is nevertheless recommended to commit these changes to the branch for that definition/script code.
 
+#### Folder structure
+DefinitionLibrary only recognises files stored in the following folders:
+- `cs` - all C# script source code files (`*.cs`)
+- `documentation` - all description markdown files (`*.description.md`)
+- `gh` - all definitions, regardless of whether they were published as files, clusters, Hops definitions or snippets (`*.gh`)
+- `metadata` - all metadata files (`*.metadata.txt`), except on SharePoint and OneDrive for business
+- `py2` - all GhPython/IronPython files (`*.py`)
+- `py3` - all Python 3 files (`*.py`)
+
+If DefinitionLibrary doesn't find these folders when it publishes to a location for the first time, it will create them.
+
 ## File formats
 DefinitionLibrary has its own format for meta data files and it assumes specific formats for both C# and Python script code.
 
