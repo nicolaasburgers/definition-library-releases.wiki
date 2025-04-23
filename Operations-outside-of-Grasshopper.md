@@ -1,5 +1,8 @@
 ## Overview
-This page is for users with advanced knowledge of git and a high level of general IT knowledge. The workflow described here allows for more powerful access to the content stored in the library so operations described here should be treated with caution. It describes actions you can undertake outside of Grasshopper and therefore not using DefinitionLibrary but which will nevertheless be recognised and work seamlessly with DefinitionLibrary.
+This page is for users with advanced knowledge of git and a high level of general IT knowledge. The operations described here allows for more powerful access to the content stored in the library so they should be treated with caution. 
+
+## Modification of GitHub Repositories
+This section describes actions you can undertake outside of Grasshopper and therefore not using DefinitionLibrary but which will nevertheless be recognised and work seamlessly with DefinitionLibrary.
 
 >**Important note: currently only operations for GitHub repositories have been tested. It is not recommended to try the equivalent of anything described in this page for Grasshopper for SharePoint, OneDrive or file system storage locations.**
 
@@ -11,15 +14,15 @@ There are several operations for contributing and modifying content stored in Gi
 - alter current maintainer of any published content
 - remove published content
 
-## Assumptions of GitHub repositories made by DefinitionLibrary
+### Assumptions of GitHub repositories made by DefinitionLibrary
 In order to ensure DefinitionLibrary continues to run smoothly for you and your colleagues, as you make changes, it is important to be aware of what the plug-in assumes to be the case in any GitHub repo it communicates with.
 
-### Dedicated branches
+#### Dedicated branches
 Each published Grasshopper or source code content has a slug, which is a git-friendly version of the published name (refer to [Concepts and Terminology](https://github.com/nicolaasburgers/definition-library-releases/wiki/Concepts-and-terminology) for more information on slugs). The slug, and the name, should be unique across the whole library.
 
 DefinitionLibrary assumes, for each individual published content, that there exists a branch with the identical name as its slug. This branch should exist for the life of that definition/script code and removed when the definition/script code is removed from the library. 
 
-### Commits of changes content and meta data files
+#### Commits of changes content and meta data files
 The plug-in itself always commits changes on the branch and uses pull requests to apply the changes for any new version, which could consist of:
 - content files (`.gh`, `.cs` or `.py`)
 - metadata files (`.metadata.txt`)
@@ -28,10 +31,74 @@ to the `main` branch in one atomic operation.
 
 Strictly speaking, once the branch is created, it will recognise changes to content files committed directly on the `main` branch but it is recommended that the branch be used to commit manual changes, and that it is merged using a pull request to the `main` branch.
 
-### Association between content changes and version numbers
+#### Association between content changes and version numbers
 DefinitionLibrary doesn't use commits to associate content and meta data files with each other. It finds the nth commit (on `main`) featuring changes to the content and separately finds the most recent commit (again on `main`) where the meta data file records a version number of n.
 
-### Description markdown files
+#### Description markdown files
 Unlike content and metadata files, the description markdown files are intended to be independent of versions and the plug-in doesn't ever arrive at any kind of version history for them.  For any published content, only the most recent version is every read and displayed at all times.
 
 Therefore, strictly speaking you can update these on the `main` branch too but it is nevertheless recommended to commit these changes to the branch for that definition/script code.
+
+## File formats
+DefinitionLibrary has its own format for meta data files and it assumes specific formats for both C# and Python script code.
+
+> This page just describes operations related to GitHub but a general piece of information about meta data files: SharePoint and OneDrive for business storage locations use the same format but they don't store them as separate files. Instead, they attach the meta data as string as column data attached to the file itself.
+
+### Meta data format
+Meta data files are named as their slug followed by `.metadata.txt` and has a bespoke format for DefinitionLibrary, with newlines and commas as delimiters with single letter field names with colons.
+
+The first section has no header names and is parsed with specific rules for the position of essential values. This section must be at the top of the file.
+
+```
+< Human-reabdable published name >,< version >
+< Clusterable >,< Hopable >
+< Maintainer login name>
+```
+
+Below this section, headers are single letters plus a colon on its own line, with the one or more values listed on separate lines below that. All of these are optional.
+The order is not strictly enforced by code but it is recommended to follow the order as described here.
+
+```
+C:
+< nickname >
+N:
+< nested slug >
+L:
+< lineage slug >
+O:
+< original host >
+P:
+< plug-in name >,< plug-in version >
+T:
+< tag >
+```
+
+**Nickname:** single value, applied to the cluster, Hops component and script component during import
+
+**Nested:** one or more values for definitions only, listing the slugs of any other published definitions or script code contained in the definition
+
+**Lineage:** one or more values describing the sequence of forks preceding the current published definition or script code; for example, if a file was forked from `my_second_variant`, which was in turn forked from `my_original_variant`, then those slugs will be listed here
+
+**Original host:** single value, the slug of the definition containing this one, only was already published when this was added to the library
+
+
+<blockquote>
+For general knowledge: there are some other fields which are recognised when used on other platforms but not used when reading from GitHub:
+
+```
+S:
+< SHA1 value >
+A:
+< Author >
+```
+
+**SHA1 value:** single value that not used with GitHub because it calculates and automatically associates this value with the content file itself; it is used in determining whether the local copy has been modified compared with the published copy and if this isn't present, the plug-in will download the content in order to calculate it locally as part of the comparison
+
+**Author:** single value that GitHub records itself against the content file, which is the login of the author of the corresponding content file version; it could be different from the maintainer when the current maintainer assigns a new maintainer
+</blockquote>
+
+### C# script code format
+
+### GhPython/IronPython format
+
+### Python 3 format
