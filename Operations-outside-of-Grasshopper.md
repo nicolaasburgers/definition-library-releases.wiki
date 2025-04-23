@@ -100,9 +100,11 @@ A:
 ### C# script code format
 Both the Rhino 7 and 8 C# source code is converted into this same format to make them maximally interchangeable between Rhino versions, enabling code published from Rhino 8 to be imported into Rhino 7, and vice versa.
 
-The `@GH_Input` and `@GH_Output` comment lines (more information below) correspond to the inputs arguments to the `RunScript` method and the outputs displayed in the component on the canvas and are only present if there is at least one non-default aspect, or an aspect that is not already decipherable from the signature itself, such as the persistent data stored against the input or whether the input or output is flattened, grafted, etc.
+The `@GH_Input` and `@GH_Output` comment lines (more information below) correspond to the inputs arguments to the `RunScript` method and the outputs displayed in the component on the canvas and are only present if there is at least one non-default aspect, or an aspect that is not already decipherable from the signature itself, such as the persistent data stored against the input or whether the input or output is flattened, grafted, etc. 
 
-Note that the `RunScript` method might be private in the code viewer in Grasshopper, but it is converted to public when published to facilitate being called by other callers as part of another codebase.  Also, the slug is incorporated into the name of the class for similar reasons, to avoid multiple scripts from clashing when integrated into another codebase.
+These are added to the published copy stored in the library but removed when injecting into a script component on the canvas. 
+
+Note that the `RunScript` method might be private in the code viewer in Grasshopper, but it is converted to public when published to facilitate being called by other callers as part of another codebase.  Also, the slug is incorporated into the name of the class for similar reasons, to avoid multiple scripts from clashing when integrated into another codebase.  These aspects are removed as needed when code is being injected into script components on the canvas
 
 ```
 <@GHInput: comment lines>
@@ -123,7 +125,7 @@ public class Script_Instance_< slug > : GH_ScriptInstance
 ```
 **slug:** the slug is inserted into the class name during publishing and removed during importing
 
-**@GHInput and @GHOutput:** these can be absent or as one comment line for each input and output starting as `// @GHInput:` or `// @GHOutput`, respectively, with this format:
+**@GHInput and @GHOutput:** these are added during publishing and removed during importing. There is a maximum one comment line for each input and output starting as `// @GHInput:` or `// @GHOutput`, respectively, with this format:
 
 `// @GHInput: < input name > [Reverse=< value >; Flatten=< value >; Simplify=< value >; Graft=< value>; Default=< value >]`
 
@@ -134,6 +136,17 @@ An example of this for a C# input is:
 
 Unlike for Python, the access value (item, list or tree) is not part of these comments because the plug-in can glean them from the RunScript method signature.
 
-### GhPython/IronPython format
+### Python formats
+Unlike for C#, for the variants of Python, GhPython (Rhino 7) and IronPython (Rhino 8), the plug-in applies fewer transformations of the code itself, but it does add still `@GHInput` and `@GHOutput` comment lines when necessary, which is added to the published copy stored in the library but removed when injecting into a script component on the canvas.
 
-### Python 3 format
+For a Python 3 script, if it is in SDK mode, however, those comment lines might be shorter because the SDK mode for Python 3 has more information encoded into its `RunScript` method signature.
+
+**@GHInput and @GHOutput:** these can be absent or as one comment line for each input and output starting as `# @GHInput:` or `# @GHOutput`, respectively, with this format:
+
+`# @GHInput: < input name > (< type >) [Reverse=< value >; Flatten=< value >; Simplify=< value >; Graft=< value>; Default=< value >]`
+
+An example of this for a Python input is:
+
+`# @GHInput: x (float) [Reverse=true; Default=Branch{0;0}:[1.1,2.2]|Branch{0;1}:[3.3]]`
+
+Both GhPython/IronPython and Python 3 scripts are saved as `.py` files but stored in different directories in the cloud storage locations, inside the `py2` and `py3` folder, respectively.
