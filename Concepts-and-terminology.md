@@ -31,6 +31,13 @@ This type of repository can only be created within GitHub organisations, if enab
 #### Library
 The collection of GitHub repositories configured to store your files, meta data and version history of those files.  The URLs of these repositories are saved in the settings.
 
+#### Modified content (*)
+When a published file, cluster, snippet, Hops definition or script code differs from the copy in the library at that version, an asterisk (*) will appear. 
+However there are some situations where this indication might be shown despite there being no actual modifications:
+- if a definition has components which have some dynamically-added components based on input values of other inputs
+- if a definition has components which have outputs which change name based on values of inputs
+- all snippets currently show as modified in all contexts except for the file they were originally published, with no actual changes since it was published from there
+
 #### Nested clusters
 A cluster (either as internal or exported & referenced) used inside a definition.  This includes clusters at any level beyond that - i.e. a cluster inside a cluster, inside a cluster, inside a cluster and so on.  When you search for a definition, you can search by nested clusters, which will return all definitions which contain instances of a specific cluster.
 
