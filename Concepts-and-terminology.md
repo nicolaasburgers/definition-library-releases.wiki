@@ -34,7 +34,7 @@ The collection of GitHub repositories configured to store your files, meta data 
 #### Modified content (*)
 When a published file, cluster, snippet, Hops definition or script code differs from the copy in the library at that version, an asterisk (*) will appear. 
 However there are some situations where this indication might be shown despite there being no actual modifications:
-- if a definition has components which have some dynamically-added components based on input values of other inputs
+- if a definition has components which have some dynamically-added inputs based on input values of other inputs
 - if a definition has components which have outputs which change name based on values of inputs
 - after a major Rhino version change, such as a switch from Rhino 7 to 8: this will cause all definitions to be displayed as modified until they have a version published using the new Rhino version
 - being a snippet: all snippets currently show as modified in all contexts other than the original instance that was used to publish the first version, with no actual changes since it was published from there
