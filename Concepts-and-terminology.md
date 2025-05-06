@@ -1,9 +1,9 @@
 ## Overview
 
-This documentation uses some terms and references concepts which might be new to the reader or not intuitive - hopefully the list below will help with understanding of the Wiki content in general.
+This documentation uses some terms and references concepts which might benefit from explicit explanation or not be intuitive - hopefully the list below will help with understanding of the Wiki content in general.
 
 #### Definition
-This is the general term for the content of Grasshopper files (`.gh`) and clusters (either present just in the file or exported and referenced as `.ghcluster` files).
+This is the general term for the content of Grasshopper files (`.gh`), snippets (which are also saved as Grasshopper files in the library) and clusters (either present just in the file or exported and referenced as `.ghcluster` files).
 
 #### Document library (SharePoint)
 Not to be confused with the concept of the library, which refers to the set of locations storing published definitions and script code, a SharePoint document library is a particular type of resource that can exist inside a SharePoint site.
@@ -36,7 +36,8 @@ When a published file, cluster, snippet, Hops definition or script code differs 
 However there are some situations where this indication might be shown despite there being no actual modifications:
 - if a definition has components which have some dynamically-added components based on input values of other inputs
 - if a definition has components which have outputs which change name based on values of inputs
-- all snippets currently show as modified in all contexts except for the file they were originally published, with no actual changes since it was published from there
+- after a major Rhino version change, such as a switch from Rhino 7 to 8: this will cause all definitions to be displayed as modified until they have a version published using the new Rhino version
+- being a snippet: all snippets currently show as modified in all contexts other than the original instance that was used to publish the first version, with no actual changes since it was published from there
 
 #### Nested clusters
 A cluster (either as internal or exported & referenced) used inside a definition.  This includes clusters at any level beyond that - i.e. a cluster inside a cluster, inside a cluster, inside a cluster and so on.  When you search for a definition, you can search by nested clusters, which will return all definitions which contain instances of a specific cluster.
