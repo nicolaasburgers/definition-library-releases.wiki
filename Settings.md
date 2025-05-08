@@ -25,7 +25,17 @@ The summary of the process is as follows:
 You can create multiple connections to the same platform; this might be useful if you want to authenticate with different GitHub or Microsoft accounts, enabling you to span multiple companies' online resources.
 
 ### SharePoint/OneDrive settings
-This section will be updated soon.
+DefinitionLibrary uses a "registered app", created in Azure, to access the Microsoft platforms. Registered Apps are like "doorways" into this platform, which spans both SharePoint, OneDrive for business and OneDrive personal. These "doorways" applies specific rules and limits the information that can be accessed through them. There is a generic one created for DefinitionLibrary but companies that wish to create their own can do so.
+
+#### Default Registered App
+If the default box is ticked, then the generic Registered App will be used. If you're part of a company, then this might need to be approved by the IT administrator at your company.
+
+Using the default Registered App does not need you to enter in any information such as a Client ID - the plug-in already knows the Client ID for this registered app.
+
+#### Custom Registered App
+Companies and individuals can log into their own Azure Portal and created their own Registered App. Depending on the access type of this, you will need to only enter a Client ID, or both a Client ID or Tenant ID.
+
+This section will be updated further soon.
 
 ### GitHub settings
 #### Client ID
