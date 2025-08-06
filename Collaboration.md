@@ -52,7 +52,7 @@ The digital leader creates a public repository, either owned by a user account o
 
 As each new definition or new version of a definition is published to this public repository, it becomes instantly viewable in the Load/Import pop-up window of whoever in the world has the URL of that public repository added to their connections list in their settings.
 
-## SharePoint (coming soon)
+## SharePoint
 Particularly relevant concepts are:
 - SharePoint sites
 - SharePoint document libraries
@@ -70,7 +70,7 @@ External users can be added to specific sites and document libraries by your IT 
 ### With the general public
 SharePoint isn't generally recommended as a means of hosting publicly-accessible resources but these can be shared using "anyone with link"-sharing.
 
-## OneDrive (coming soon)
+## OneDrive
 Particularly relevant concepts are:
 - OneDrive shared folders
 - OneDrive personal vs business
